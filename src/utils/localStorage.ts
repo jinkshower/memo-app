@@ -9,7 +9,13 @@ export const localStorageUtils = {
 
     try {
       const stored = localStorage.getItem(STORAGE_KEY)
-      return stored ? JSON.parse(stored) : []
+      const memos = stored ? JSON.parse(stored) : []
+      
+      // 기존 메모에 isMarkdown 필드가 없는 경우 기본값 추가 (하위 호환성)
+      return memos.map((memo: any) => ({
+        ...memo,
+        isMarkdown: memo.isMarkdown ?? false, // 기존 메모는 일반 텍스트로 처리
+      }))
     } catch (error) {
       console.error('Error loading memos from localStorage:', error)
       return []

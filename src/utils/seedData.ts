@@ -11,6 +11,7 @@ export const sampleMemos: Memo[] = [
     tags: ['회의', '프로젝트', '준비'],
     createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(), // 2일 전
     updatedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+    isMarkdown: false,
   },
   {
     id: '2',
@@ -21,6 +22,7 @@ export const sampleMemos: Memo[] = [
     tags: ['React', '학습', '개발'],
     createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(), // 5일 전
     updatedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(), // 1일 전
+    isMarkdown: false,
   },
   {
     id: '3',
@@ -31,6 +33,7 @@ export const sampleMemos: Memo[] = [
     tags: ['앱개발', '습관', 'React Native'],
     createdAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(), // 7일 전
     updatedAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(), // 3일 전
+    isMarkdown: false,
   },
   {
     id: '4',
@@ -41,6 +44,7 @@ export const sampleMemos: Memo[] = [
     tags: ['여행', '제주도', '주말'],
     createdAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString(), // 10일 전
     updatedAt: new Date(Date.now() - 8 * 24 * 60 * 60 * 1000).toISOString(), // 8일 전
+    isMarkdown: false,
   },
   {
     id: '5',
@@ -51,6 +55,7 @@ export const sampleMemos: Memo[] = [
     tags: ['독서', '책', '자기계발'],
     createdAt: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000).toISOString(), // 15일 전
     updatedAt: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000).toISOString(),
+    isMarkdown: false,
   },
   {
     id: '6',
@@ -61,6 +66,59 @@ export const sampleMemos: Memo[] = [
     tags: ['성능', '최적화', '웹개발'],
     createdAt: new Date(Date.now() - 20 * 24 * 60 * 60 * 1000).toISOString(), // 20일 전
     updatedAt: new Date(Date.now() - 12 * 24 * 60 * 60 * 1000).toISOString(), // 12일 전
+    isMarkdown: false,
+  },
+  {
+    id: '7',
+    title: '마크다운 편집기 기능 명세',
+    content: `# 마크다운 편집기 기능 명세
+
+## 주요 기능
+
+### 1. 실시간 프리뷰
+- 편집과 동시에 **마크다운 결과** 확인 가능
+- 사이드바이사이드 뷰 지원
+
+### 2. 지원하는 마크다운 문법
+
+#### 제목
+\`# H1\`, \`## H2\`, \`### H3\` 등
+
+#### 텍스트 서식
+- **굵은 글씨**: \`**bold**\`
+- *기울임꼴*: \`*italic*\`
+- ~~취소선~~: \`~~strikethrough~~\`
+
+#### 목록
+1. 순서 있는 목록
+2. 항목 2
+   - 중첩된 목록
+   - 항목 B
+
+#### 코드
+\`\`\`javascript
+function hello() {
+  console.log("Hello, Markdown!");
+}
+\`\`\`
+
+#### 인용
+> 이것은 인용문입니다.
+> 여러 줄로 작성할 수 있습니다.
+
+#### 링크와 이미지
+- 링크: [GitHub](https://github.com)
+- 이미지: ![alt text](image.jpg)
+
+### 3. 편집기 모드
+- **편집 모드**: 마크다운 소스 편집
+- **프리뷰 모드**: 렌더링된 결과만 표시
+- **라이브 모드**: 편집과 프리뷰 동시 표시`,
+    category: 'study',
+    tags: ['마크다운', '편집기', '기능명세'],
+    createdAt: new Date(Date.now() - 1 * 60 * 60 * 1000).toISOString(), // 1시간 전
+    updatedAt: new Date(Date.now() - 1 * 60 * 60 * 1000).toISOString(),
+    isMarkdown: true,
   },
 ]
 
