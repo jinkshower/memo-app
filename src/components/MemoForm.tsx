@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import MDEditor from '@uiw/react-md-editor'
 import {
   Memo,
   MemoFormData,
@@ -11,7 +12,7 @@ import {
 interface MemoFormProps {
   isOpen: boolean
   onClose: () => void
-  onSubmit: (data: MemoFormData) => void
+  onSubmit: (data: MemoFormData) => Promise<void>
   editingMemo?: Memo | null
 }
 
@@ -26,6 +27,7 @@ export default function MemoForm({
     content: '',
     category: 'personal',
     tags: [],
+    isMarkdown: true, // 기본값을 마크다운 모드로 설정
   })
   const [tagInput, setTagInput] = useState('')
 
@@ -37,6 +39,7 @@ export default function MemoForm({
         content: editingMemo.content,
         category: editingMemo.category,
         tags: editingMemo.tags,
+        isMarkdown: editingMemo.isMarkdown ?? true, // 기존 메모의 마크다운 모드 유지
       })
     } else {
       setFormData({
@@ -44,19 +47,19 @@ export default function MemoForm({
         content: '',
         category: 'personal',
         tags: [],
+        isMarkdown: true, // 기본값을 마크다운 모드로 설정
       })
     }
     setTagInput('')
   }, [editingMemo, isOpen])
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!formData.title.trim() || !formData.content.trim()) {
       alert('제목과 내용을 모두 입력해주세요.')
       return
     }
-    onSubmit(formData)
-    onClose()
+    await onSubmit(formData)
   }
 
   const handleAddTag = () => {
@@ -168,6 +171,24 @@ export default function MemoForm({
               </select>
             </div>
 
+            {/* 마크다운 모드 토글 */}
+            <div>
+              <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                <input
+                  type="checkbox"
+                  checked={formData.isMarkdown}
+                  onChange={e =>
+                    setFormData(prev => ({
+                      ...prev,
+                      isMarkdown: e.target.checked,
+                    }))
+                  }
+                  className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500"
+                />
+                마크다운 모드
+              </label>
+            </div>
+
             {/* 내용 */}
             <div>
               <label
@@ -176,20 +197,37 @@ export default function MemoForm({
               >
                 내용 *
               </label>
-              <textarea
-                id="content"
-                value={formData.content}
-                onChange={e =>
-                  setFormData(prev => ({
-                    ...prev,
-                    content: e.target.value,
-                  }))
-                }
-                className="placeholder-gray-400 text-gray-400 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors resize-none"
-                placeholder="메모 내용을 입력하세요"
-                rows={8}
-                required
-              />
+              {formData.isMarkdown ? (
+                <div data-color-mode="light">
+                  <MDEditor
+                    value={formData.content}
+                    onChange={(value) =>
+                      setFormData(prev => ({
+                        ...prev,
+                        content: value || '',
+                      }))
+                    }
+                    preview="edit"
+                    data-color-mode="light"
+                    height={300}
+                  />
+                </div>
+              ) : (
+                <textarea
+                  id="content"
+                  value={formData.content}
+                  onChange={e =>
+                    setFormData(prev => ({
+                      ...prev,
+                      content: e.target.value,
+                    }))
+                  }
+                  className="placeholder-gray-400 text-gray-400 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors resize-none"
+                  placeholder="메모 내용을 입력하세요"
+                  rows={12}
+                  required
+                />
+              )}
             </div>
 
             {/* 태그 */}

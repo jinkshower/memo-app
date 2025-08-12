@@ -5,10 +5,11 @@ import { Memo, MEMO_CATEGORIES } from '@/types/memo'
 interface MemoItemProps {
   memo: Memo
   onEdit: (memo: Memo) => void
-  onDelete: (id: string) => void
+  onDelete: (id: string) => Promise<void>
+  onView: (memo: Memo) => void
 }
 
-export default function MemoItem({ memo, onEdit, onDelete }: MemoItemProps) {
+export default function MemoItem({ memo, onEdit, onDelete, onView }: MemoItemProps) {
   const formatDate = (dateString: string) => {
     const date = new Date(dateString)
     return date.toLocaleDateString('ko-KR', {
@@ -31,8 +32,22 @@ export default function MemoItem({ memo, onEdit, onDelete }: MemoItemProps) {
     return colors[category as keyof typeof colors] || colors.other
   }
 
+  // 카드 클릭 핸들러 (편집/삭제 버튼 클릭 시 이벤트 버블링 방지)
+  const handleCardClick = (event: React.MouseEvent<HTMLDivElement>) => {
+    // 편집/삭제 버튼 영역이 아닌 경우에만 상세보기 실행
+    const target = event.target as HTMLElement
+    const isActionButton = target.closest('button')
+    
+    if (!isActionButton) {
+      onView(memo)
+    }
+  }
+
   return (
-    <div className="bg-white rounded-lg shadow-md border border-gray-200 p-6 hover:shadow-lg transition-shadow duration-200">
+    <div 
+      className="bg-white rounded-lg shadow-md border border-gray-200 p-6 hover:shadow-lg transition-shadow duration-200 cursor-pointer"
+      onClick={handleCardClick}
+    >
       {/* 헤더 */}
       <div className="flex justify-between items-start mb-3">
         <div className="flex-1">
@@ -102,7 +117,10 @@ export default function MemoItem({ memo, onEdit, onDelete }: MemoItemProps) {
       {/* 내용 */}
       <div className="mb-4">
         <p className="text-gray-700 text-sm leading-relaxed line-clamp-3">
-          {memo.content}
+          {memo.isMarkdown 
+            ? memo.content.replace(/[#*`\[\]]/g, '').substring(0, 100) + (memo.content.length > 100 ? '...' : '')
+            : memo.content
+          }
         </p>
       </div>
 
